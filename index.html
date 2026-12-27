@@ -2,121 +2,114 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>シンクロランキング</title>
 <meta name="description" content="同じお題を自分の順に並べて、価値観のシンクロ率を測るオンラインパーティゲーム。部屋コードでスマホ・PCから無料で遊べます。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffd23f,#1b1730);--card:light-dark(#fffdf6,#2a2447);--ink:light-dark(#1d1a2f,#fbf6e6);--sub:light-dark(#5b5470,#bdb4d8);--acc:#ff4f6d;--acc2:light-dark(#2f6bff,#7aa2ff);--line:light-dark(#1d1a2f,#fbf6e6);--soft:light-dark(#fff1b8,#231e3d)}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "M PLUS Rounded 1c",system-ui,sans-serif;font-weight:500;overflow-x:clip;min-height:100vh}
-h1,h2{font-family:"Dela Gothic One",system-ui,sans-serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "M PLUS Rounded 1c",system-ui,sans-serif;font-weight:500;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%}
+input{-webkit-user-select:text;user-select:text}
+h1,h2{font-family:"Dela Gothic One",system-ui,sans-serif;font-weight:400;line-height:1.15;text-wrap:balance;margin:0}
 button,input{font:inherit;color:inherit}
-.btn{min-height:52px;padding:12px 22px;border:3px solid var(--line);border-radius:16px;background:var(--card);font-weight:800;cursor:pointer;box-shadow:0 5px 0 var(--line);transition:transform .08s,box-shadow .08s}
-.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
-.btn.main{background:var(--acc);color:#fff;font-size:18px;width:100%}
+.btn{min-height:48px;padding:8px 16px;border:3px solid var(--line);border-radius:14px;background:var(--card);font-weight:800;cursor:pointer;box-shadow:0 4px 0 var(--line);transition:transform .08s,box-shadow .08s;touch-action:manipulation}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.btn.main{background:var(--acc);color:#fff;font-size:17px;width:100%}
+.btn.sm{min-height:40px;padding:4px 12px;font-size:14px;box-shadow:0 3px 0 var(--line)}
 .btn:disabled{opacity:.4;pointer-events:none}
-.btn:focus-visible,input:focus-visible,.item:focus-visible,.chip:focus-visible{outline:3px solid var(--acc2);outline-offset:3px}
-.wrap{max-width:640px;margin:0 auto;padding:18px max(4vw,14px) 48px}
-.panel{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:clamp(16px,4vw,26px);box-shadow:0 7px 0 var(--line)}
+.btn:focus-visible,input:focus-visible,.item:focus-visible,.chip:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.wrap{height:100vh;height:100dvh;max-width:560px;margin:0 auto;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+section{flex:1;min-height:0;display:flex;flex-direction:column}
+.panel{flex:1;min-height:0;display:flex;flex-direction:column;gap:clamp(6px,1.4dvh,12px);background:var(--card);border:3px solid var(--line);border-radius:20px;padding:clamp(12px,2.2dvh,20px) clamp(12px,4vw,20px);box-shadow:0 6px 0 var(--line);overflow:hidden}
+.fill{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
 .hide{display:none!important}
-.muted{color:var(--sub);font-size:14px}
-.err{color:var(--acc);font-weight:800;min-height:1.6em;margin:8px 0 0}
-.lbl{font-weight:800;margin:18px 0 6px;display:block}
-.in{width:100%;min-height:52px;font-size:16px;border:2.5px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:44px;padding:8px 14px;border:2.5px solid var(--line);border-radius:99px;background:transparent;cursor:pointer;font-weight:700}
+.muted{color:var(--sub);font-size:13px}
+.err{color:var(--acc);font-weight:800;font-size:13px;min-height:1.2em;margin:0;text-align:center}
+.in{width:100%;min-height:48px;font-size:16px;border:2.5px solid var(--line);border-radius:12px;padding:6px 12px;background:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:38px;padding:4px 12px;border:2.5px solid var(--line);border-radius:99px;background:transparent;cursor:pointer;font-weight:700;font-size:14px;touch-action:manipulation}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--card)}
 .chip:disabled{cursor:default}
-.row2{display:flex;gap:10px;flex-wrap:wrap}.row2 .btn{flex:1 1 180px}
-h3{margin:18px 0 6px;font-size:17px}
+.row{display:flex;gap:8px;align-items:center}.row>.grow{flex:1}
+.lbl{font-weight:800;font-size:13px;margin:0 0 4px}
+.center{text-align:center}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
-.logo{font-family:"Dela Gothic One";font-size:20px;display:flex;align-items:center;gap:8px}
-.logo i{display:inline-block;width:26px;height:32px;border:3px solid var(--line);border-radius:6px;background:var(--acc);transform:rotate(-10deg);box-shadow:5px 3px 0 -1px var(--card),5px 3px 0 2px var(--line)}
-.tag{font-weight:800;font-size:14px;background:var(--card);border:2px solid var(--line);border-radius:99px;padding:4px 12px;white-space:nowrap}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;flex:none}
+.logo{font-family:"Dela Gothic One";font-size:18px;display:flex;align-items:center;gap:8px}
+.logo i{display:inline-block;width:22px;height:28px;border:3px solid var(--line);border-radius:6px;background:var(--acc);transform:rotate(-10deg);box-shadow:4px 3px 0 -1px var(--card),4px 3px 0 2px var(--line)}
+.tag{font-weight:800;font-size:13px;background:var(--card);border:2px solid var(--line);border-radius:99px;padding:2px 10px;white-space:nowrap}
+.how-btn{font-weight:800;font-size:13px;background:var(--card);border:2px solid var(--line);border-radius:99px;padding:4px 12px;cursor:pointer;min-height:32px}
 </style>
 <div class="wrap">
-<header><div class="logo"><i></i>シンクロランキング</div><div class="tag hide" id="tag"></div></header>
+<header><div class="logo"><i></i>シンクロランキング</div><div class="tag hide" id="tag"></div><button class="how-btn" id="howBtn" type="button">あそびかた</button></header>
 
 <style>
-.hero{position:relative;height:clamp(190px,42vw,250px);margin:6px 0 18px}
-.hero .c{position:absolute;left:50%;top:50%;width:clamp(120px,30vw,150px);aspect-ratio:3/4;border:3px solid var(--line);border-radius:16px;background:var(--card);box-shadow:0 6px 0 var(--line);display:grid;place-items:center;font-family:"Dela Gothic One";font-size:clamp(34px,8vw,44px)}
-.hero .c:nth-child(1){transform:translate(-125%,-46%) rotate(-16deg);background:var(--soft)}
-.hero .c:nth-child(2){transform:translate(-50%,-56%) rotate(-2deg);background:var(--acc);color:#fff}
-.hero .c:nth-child(3){transform:translate(25%,-46%) rotate(13deg);background:var(--soft)}
-.hero .c span{font-size:13px;font-family:"M PLUS Rounded 1c";font-weight:800;position:absolute;bottom:10px}
-.title{font-size:clamp(30px,8vw,44px);margin-bottom:8px}
-.or{display:flex;align-items:center;gap:10px;margin:20px 0 4px;color:var(--sub);font-weight:800}.or::before,.or::after{content:"";flex:1;border-top:2px dashed var(--sub)}
-.codein{text-transform:uppercase;letter-spacing:.3em;font-family:"Dela Gothic One";text-align:center;font-size:24px}
-.how{margin-top:22px;font-size:15px}.how ol{padding-left:1.3em;margin:6px 0 0}
+.hero{position:relative;flex:none;height:clamp(64px,17dvh,190px);margin:2px 0 10px}
+.hero .c{position:absolute;left:50%;top:50%;height:92%;aspect-ratio:3/4;border:3px solid var(--line);border-radius:14px;background:var(--card);box-shadow:0 5px 0 var(--line);display:grid;place-items:center;font-family:"Dela Gothic One";font-size:clamp(22px,6dvh,44px)}
+.hero .c:nth-child(1){transform:translate(-125%,-48%) rotate(-16deg);background:var(--soft)}
+.hero .c:nth-child(2){transform:translate(-50%,-54%) rotate(-2deg);background:var(--acc);color:#fff}
+.hero .c:nth-child(3){transform:translate(25%,-48%) rotate(13deg);background:var(--soft)}
+.title{font-size:clamp(24px,min(7vw,4.4dvh),36px)}
+.lead{margin:0;font-size:14px}
+.or{display:flex;align-items:center;gap:10px;color:var(--sub);font-weight:800;font-size:13px}.or::before,.or::after{content:"";flex:1;border-top:2px dashed var(--sub)}
+.codein{text-transform:uppercase;letter-spacing:.25em;font-family:"Dela Gothic One";text-align:center;font-size:20px}
+.home .panel{justify-content:space-evenly}
 </style>
-<section id="sHome">
-  <div class="hero" aria-hidden="true"><div class="c">2<span>位</span></div><div class="c">1<span>位</span></div><div class="c">3<span>位</span></div></div>
+<section id="sHome" class="home">
+  <div class="hero" aria-hidden="true"><div class="c">2</div><div class="c">1</div><div class="c">3</div></div>
   <div class="panel">
     <h1 class="title">その順番、<br>わかりあえる？</h1>
-    <p>お題の5つを、自分が大事だと思う順に並べるだけ。みんなの並びを見せ合って、価値観のシンクロ率を測ろう。部屋コードで、スマホ・PCから2〜8人で遊べます。</p>
-    <label class="lbl" for="hName">ニックネーム</label>
-    <input class="in" id="hName" maxlength="10" placeholder="例：なつ" autocomplete="nickname">
-    <div style="margin-top:16px"><button class="btn main" id="hCreate" type="button">部屋をつくる</button></div>
+    <p class="lead">お題の5つを大事な順に並べて、みんなと価値観のシンクロ率を測ろう。2〜8人で遊べます。</p>
+    <div><div class="lbl">ニックネーム</div><input class="in" id="hName" maxlength="10" placeholder="例：なつ" autocomplete="nickname"></div>
+    <button class="btn main" id="hCreate" type="button">部屋をつくる</button>
     <div class="or">コードで参加</div>
-    <input class="in codein" id="hCode" maxlength="5" placeholder="ABCDE" autocomplete="off" aria-label="部屋コード">
-    <div style="margin-top:12px"><button class="btn" id="hJoin" type="button" style="width:100%">参加する</button></div>
+    <div class="row"><input class="in codein grow" id="hCode" maxlength="5" placeholder="ABCDE" autocomplete="off" aria-label="部屋コード"><button class="btn" id="hJoin" type="button">参加</button></div>
     <p class="err" id="hErr" role="status"></p>
-    <div class="how"><b>あそびかた</b><ol><li>1人が部屋をつくり、部屋コードかリンクをみんなに送る</li><li>お題が出たら、各自のスマホで5つを1位→5位の順にタップ</li><li>全員そろったら一斉に公開！なぜその順番か語り合おう</li></ol></div>
   </div>
 </section>
 
 <style>
-.code{font-family:"Dela Gothic One";font-size:clamp(44px,13vw,68px);letter-spacing:.12em;text-align:center;line-height:1.1;color:var(--acc)}
-.plist{display:grid;gap:8px;margin:8px 0}
-.pl{display:flex;align-items:center;gap:10px;padding:10px 12px;border:2.5px solid var(--line);border-radius:12px;background:var(--bg);font-weight:700}
-.pl b{flex:1;overflow-wrap:anywhere}
-.pl small{font-size:12px;font-weight:800;border:2px solid var(--line);border-radius:99px;padding:1px 8px;white-space:nowrap}
-.cust{display:grid;gap:6px;margin-top:6px}
-.cust input{min-height:44px;border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg);font-size:16px}
-details summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+.coderow{display:flex;align-items:center;justify-content:center;gap:10px}
+.code{font-family:"Dela Gothic One";font-size:clamp(32px,min(10vw,6.5dvh),52px);letter-spacing:.1em;line-height:1;color:var(--acc)}
+.plist{display:flex;flex-wrap:wrap;gap:6px}
+.pl{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border:2.5px solid var(--line);border-radius:99px;background:var(--bg);font-weight:700;font-size:14px;max-width:100%}
+.pl b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl small{font-size:11px;font-weight:800;color:var(--acc)}
+.lob-bottom{display:flex;gap:8px;margin-top:auto}.lob-bottom .main{flex:1}
 </style>
 <section id="sLobby" class="hide">
   <div class="panel">
-    <div class="muted" style="text-align:center">部屋コード</div>
-    <div class="code" id="lCode"></div>
-    <div class="row2" style="margin-top:10px"><button class="btn" id="lCopy" type="button">参加リンクをコピー</button></div>
-    <p class="muted" id="lCopyMsg" role="status" style="text-align:center;overflow-wrap:anywhere"></p>
-    <h3>プレイヤー <span id="lCount"></span></h3>
-    <div class="plist" id="lPlayers"></div>
-    <div id="lHostOnly">
-      <span class="lbl">ラウンド数</span><div class="chips" id="lRounds"></div>
-      <span class="lbl">お題のジャンル</span><div class="chips" id="lGenres"></div>
-      <details style="margin-top:14px"><summary>自作お題を追加する</summary>
-        <div class="cust">
-          <input id="cT" placeholder="お題（例：休日にしたいこと）" maxlength="40">
-          <input class="ci" placeholder="項目1" maxlength="20"><input class="ci" placeholder="項目2" maxlength="20"><input class="ci" placeholder="項目3" maxlength="20"><input class="ci" placeholder="項目4" maxlength="20"><input class="ci" placeholder="項目5" maxlength="20">
-          <button class="btn" id="cAdd" type="button">このお題を入れる</button>
-        </div>
-      </details>
+    <div class="muted center">部屋コード</div>
+    <div class="coderow"><div class="code" id="lCode"></div><button class="btn sm" id="lCopy" type="button">リンクをコピー</button></div>
+    <p class="muted center" id="lCopyMsg" role="status" style="margin:0;min-height:1.2em;overflow-wrap:anywhere"></p>
+    <div><div class="lbl">プレイヤー <span id="lCount"></span></div><div class="plist" id="lPlayers"></div></div>
+    <div id="lHostOnly" style="display:flex;flex-direction:column;gap:inherit">
+      <div><div class="lbl">ラウンド数</div><div class="chips" id="lRounds"></div></div>
+      <div><div class="lbl">お題のジャンル</div><div class="chips" id="lGenres"></div></div>
+      <div class="row"><button class="btn sm" id="cOpen" type="button">＋ 自作お題を追加</button><span class="muted grow" id="cList"></span></div>
     </div>
-    <p class="muted" id="lInfo"></p>
-    <div style="margin-top:16px"><button class="btn main" id="lStart" type="button"></button></div>
-    <div style="margin-top:12px"><button class="btn" id="lLeave" type="button" style="width:100%">部屋を出る</button></div>
+    <p class="muted center" id="lInfo" style="margin:0"></p>
+    <div class="lob-bottom"><button class="btn" id="lLeave" type="button">退出</button><button class="btn main" id="lStart" type="button"></button></div>
   </div>
 </section>
 
 <style>
-.theme{font-size:clamp(24px,6.4vw,34px);margin:4px 0}
-.items{display:grid;gap:10px;margin:16px 0}
-.item{display:flex;align-items:center;gap:14px;min-height:62px;padding:10px 14px;border:3px solid var(--line);border-radius:16px;background:var(--bg);cursor:pointer;text-align:left;font-weight:700;font-size:17px;box-shadow:0 4px 0 var(--line)}
-.item .b{flex:none;width:40px;height:40px;border-radius:12px;border:3px dashed var(--line);display:grid;place-items:center;font-family:"Dela Gothic One";font-size:20px}
+.theme{font-size:clamp(20px,min(6vw,3.6dvh),30px)}
+.items{flex:1;min-height:0;display:grid;grid-template-rows:repeat(5,minmax(0,1fr));gap:clamp(6px,1.2dvh,10px)}
+.item{display:flex;align-items:center;gap:12px;min-height:0;padding:4px 12px;border:3px solid var(--line);border-radius:14px;background:var(--bg);cursor:pointer;text-align:left;font-weight:700;font-size:clamp(15px,2.4dvh,18px);box-shadow:0 3px 0 var(--line);touch-action:manipulation}
+.item .b{flex:none;width:clamp(30px,5dvh,40px);aspect-ratio:1;border-radius:10px;border:3px dashed var(--line);display:grid;place-items:center;font-family:"Dela Gothic One";font-size:18px}
 .item.on{background:var(--card)}
 .item.on .b{border-style:solid;background:var(--acc);color:#fff;animation:pop .25s}
 @keyframes pop{0%{transform:scale(.4) rotate(-20deg)}100%{transform:none}}
-.wait{text-align:center;padding:10px 0}
-.prog{height:16px;border:2.5px solid var(--line);border-radius:99px;overflow:hidden;background:var(--bg);margin:14px 0 10px}
+.wait{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:12px}
+.prog{height:16px;border:2.5px solid var(--line);border-radius:99px;overflow:hidden;background:var(--bg)}
 .prog i{display:block;height:100%;background:var(--acc);transition:width .3s}
 .done{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 .done span{border:2px solid var(--line);border-radius:99px;padding:2px 10px;font-weight:700;font-size:14px;opacity:.4}
@@ -124,41 +117,44 @@ details summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;alig
 </style>
 <section id="sRank" class="hide">
   <div class="panel">
-    <div id="rPick">
-      <div class="muted">大事だと思う順にタップ（もう一度タップで取り消し）</div>
+    <div id="rPick" style="flex:1;min-height:0;display:flex;flex-direction:column;gap:inherit">
+      <div class="muted">大事だと思う順にタップ（もう一度で取り消し）</div>
       <h2 class="theme" id="rTheme"></h2>
       <div class="items" id="rItems"></div>
-      <div class="row2"><button class="btn" id="rReset" type="button">やり直す</button><button class="btn main" id="rOk" type="button" disabled>決定</button></div>
+      <div class="row"><button class="btn" id="rReset" type="button">やり直す</button><button class="btn main grow" id="rOk" type="button" disabled>決定</button></div>
     </div>
     <div id="rWait" class="wait hide">
       <h2 class="theme" id="rTheme2"></h2>
-      <p style="font-weight:800;margin:10px 0 0">回答しました！みんなを待っています</p>
+      <p style="font-weight:800;margin:0">回答しました！みんなを待っています</p>
       <div class="prog"><i id="rProg"></i></div>
       <div class="done" id="rDone"></div>
-      <div id="rHostSkip" class="hide" style="margin-top:16px"><button class="btn" id="rSkip" type="button" style="width:100%">回答済みの人だけで公開する</button></div>
+      <div id="rHostSkip" class="hide"><button class="btn" id="rSkip" type="button" style="width:100%">回答済みの人だけで公開する</button></div>
     </div>
   </div>
 </section>
 
 <style>
-.revTop{text-align:center;margin-bottom:16px}
-.big{font-family:"Dela Gothic One";font-size:clamp(56px,16vw,88px);line-height:1;color:var(--acc)}
-.badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
-.badge{background:var(--soft);border:2px solid var(--line);border-radius:99px;padding:4px 12px;font-weight:800;font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:10px;margin:14px 0}
-.pc{border:2.5px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--bg)}
+.revTop{text-align:center;flex:none}
+.big{font-family:"Dela Gothic One";font-size:clamp(36px,min(13vw,8dvh),72px);line-height:1;color:var(--acc)}
+.badges{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:6px}
+.badge{background:var(--soft);border:2px solid var(--line);border-radius:99px;padding:1px 10px;font-weight:800;font-size:12px}
+.tabs{display:flex;border:2.5px solid var(--line);border-radius:12px;overflow:hidden;flex:none}
+.tabs button{flex:1;min-height:38px;border:0;background:transparent;font-weight:800;font-size:14px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--card)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr));gap:6px;align-content:start}
+.pc{border:2.5px solid var(--line);border-radius:12px;padding:6px 8px;background:var(--bg);font-size:13px}
 .pc.me{background:var(--soft)}
-.pc b{display:block;margin-bottom:4px;overflow-wrap:anywhere}
-.pc ol{margin:0;padding-left:1.5em;font-size:15px}
+.pc b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc ol{margin:0;padding-left:1.4em}
 .pc li::marker{font-family:"Dela Gothic One";color:var(--acc)}
-.pairs{display:grid;gap:8px;margin:6px 0 18px}
-.pair{display:grid;grid-template-columns:minmax(0,1fr) 120px 52px;align-items:center;gap:10px;font-weight:700;font-size:15px}
+.pairs{display:grid;gap:6px;align-content:start}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) 90px 44px;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.pair span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pair.me{color:var(--acc)}
-.bar{height:14px;border:2px solid var(--line);border-radius:99px;overflow:hidden;background:var(--bg)}
+.bar{height:12px;border:2px solid var(--line);border-radius:99px;overflow:hidden;background:var(--bg)}
 .bar i{display:block;height:100%;background:var(--acc2)}
 .pair .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.talk{background:var(--soft);border:2.5px dashed var(--line);border-radius:14px;padding:12px 14px;margin:14px 0;font-weight:700}
-@media(max-width:420px){.pair{grid-template-columns:minmax(0,1fr) 70px 46px}}
+.talk{background:var(--soft);border:2.5px dashed var(--line);border-radius:12px;padding:6px 10px;font-weight:700;font-size:13px;flex:none}
 </style>
 <section id="sReveal" class="hide">
   <div class="panel">
@@ -168,41 +164,72 @@ details summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;alig
       <div class="muted">全体シンクロ率</div>
       <div class="badges" id="vBadges"></div>
     </div>
-    <div class="grid" id="vGrid"></div>
+    <div class="tabs" role="tablist"><button type="button" role="tab" data-t="vGrid" aria-selected="true">みんなの並び</button><button type="button" role="tab" data-t="vPairs" aria-selected="false">ペア別</button></div>
+    <div class="fill"><div class="grid" id="vGrid"></div><div class="pairs hide" id="vPairs"></div></div>
     <div class="talk" id="vTalk"></div>
-    <h3>ペア別シンクロ率</h3>
-    <div class="pairs" id="vPairs"></div>
     <button class="btn main" id="vNext" type="button"></button>
-    <p class="muted" id="vWait" style="text-align:center">ホストが次へ進めるのを待っています</p>
+    <p class="muted center" id="vWait" style="margin:0">ホストが次へ進めるのを待っています</p>
   </div>
 </section>
 
 <style>
-.crown{font-size:clamp(28px,7.5vw,40px);text-align:center;margin:6px 0 4px;overflow-wrap:anywhere}
-.awards{display:grid;gap:10px;margin:16px 0}
-.aw{border:2.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg)}
-.aw small{display:block;color:var(--sub);font-weight:800}
-.aw b{font-size:19px;overflow-wrap:anywhere}
+.crown{font-size:clamp(22px,min(6.5vw,4dvh),34px);text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.awards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:6px;align-content:start}
+.aw{border:2.5px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--bg)}
+.aw small{display:block;color:var(--sub);font-weight:800;font-size:11px}
+.aw b{font-size:15px;overflow-wrap:anywhere}
 </style>
 <section id="sFinal" class="hide">
   <div class="panel">
-    <div class="muted" style="text-align:center">最終結果 ・ ベストシンクロペア</div>
-    <h2 class="crown" id="fPair"></h2>
-    <div class="big" style="text-align:center" id="fPairV"></div>
-    <div class="awards" id="fAwards"></div>
-    <h3>全ペアの平均シンクロ率</h3>
-    <div class="pairs" id="fPairs"></div>
-    <div class="row2"><button class="btn main" id="fAgain" type="button">同じメンバーでもう一度</button><button class="btn" id="fLeave" type="button">部屋を出る</button></div>
-    <p class="muted" id="fWait" style="text-align:center">もう一度遊ぶかはホストが決めます</p>
+    <div class="revTop">
+      <div class="muted">最終結果 ・ ベストシンクロペア</div>
+      <h2 class="crown" id="fPair"></h2>
+      <div class="big" id="fPairV"></div>
+    </div>
+    <div class="tabs" role="tablist"><button type="button" role="tab" data-t="fAwards" aria-selected="true">表彰</button><button type="button" role="tab" data-t="fPairs" aria-selected="false">全ペア</button></div>
+    <div class="fill"><div class="awards" id="fAwards"></div><div class="pairs hide" id="fPairs"></div></div>
+    <div class="row"><button class="btn" id="fLeave" type="button">退出</button><button class="btn main grow" id="fAgain" type="button">もう一度</button></div>
+    <p class="muted center" id="fWait" style="margin:0">もう一度遊ぶかはホストが決めます</p>
   </div>
 </section>
+</div>
+
+<style>
+.modal{position:fixed;inset:0;background:rgb(0 0 0/.45);display:grid;place-items:center;padding:16px;z-index:10}
+.modal .panel{flex:none;width:min(100%,460px);max-height:calc(100dvh - 32px)}
+.modal ol{margin:0;padding-left:1.3em;display:grid;gap:6px}
+.cust{display:grid;gap:6px}
+.cust input{min-height:42px;border:2px solid var(--line);border-radius:10px;padding:4px 10px;background:var(--bg);font-size:16px}
+</style>
+<div class="modal hide" id="mHow" role="dialog" aria-modal="true" aria-labelledby="mHowT">
+  <div class="panel">
+    <h2 id="mHowT" style="font-size:22px">あそびかた</h2>
+    <ol>
+      <li>1人が部屋をつくり、部屋コードかリンクをみんなに送る</li>
+      <li>お題が出たら、各自のスマホで5つを大事な順（1位→5位）にタップ</li>
+      <li>全員そろったら一斉に公開！2人の並びが近いほどシンクロ率が高くなる</li>
+      <li>なぜその順番にしたのか、みんなで語り合おう</li>
+    </ol>
+    <button class="btn main" type="button" data-close>とじる</button>
+  </div>
+</div>
+<div class="modal hide" id="mCust" role="dialog" aria-modal="true" aria-labelledby="mCustT">
+  <div class="panel">
+    <h2 id="mCustT" style="font-size:22px">自作お題を追加</h2>
+    <div class="cust">
+      <input id="cT" placeholder="お題（例：休日にしたいこと）" maxlength="40">
+      <input class="ci" placeholder="項目1" maxlength="20"><input class="ci" placeholder="項目2" maxlength="20"><input class="ci" placeholder="項目3" maxlength="20"><input class="ci" placeholder="項目4" maxlength="20"><input class="ci" placeholder="項目5" maxlength="20">
+    </div>
+    <p class="err" id="cErr"></p>
+    <div class="row"><button class="btn" type="button" data-close>やめる</button><button class="btn main grow" id="cAdd" type="button">追加する</button></div>
+  </div>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
 {
-/* ===== ここに Firebase の設定を貼り付けてください ===== */
+/* ===== Firebase の設定 ===== */
 const firebaseConfig = {
   apiKey: "AIzaSyA91GjpjYmDw3Jg4M2mWS8EsMR8NeOS0sU",
   authDomain: "unit-app-98320.firebaseapp.com",
@@ -212,7 +239,16 @@ const firebaseConfig = {
   messagingSenderId: "154707555546",
   appId: "1:154707555546:web:47586aa9b62145ba8261e3"
 };
-/* ===================================================== */
+/* ========================== */
+
+/* 拡大縮小を無効化（iOS Safari はviewport指定を無視するため追加で止める） */
+document.addEventListener("gesturestart",e=>e.preventDefault());
+document.addEventListener("gesturechange",e=>e.preventDefault());
+document.addEventListener("touchmove",e=>{if(e.touches.length>1||(e.scale&&e.scale!==1))e.preventDefault()},{passive:false});
+let lastTouch=0;
+document.addEventListener("touchend",e=>{const now=Date.now();if(now-lastTouch<300&&!e.target.closest("input"))e.preventDefault();lastTouch=now},{passive:false});
+document.addEventListener("wheel",e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&["+","-","=","0",";"].includes(e.key))e.preventDefault()});
 
 const Q=[
 ["恋愛","恋人に一番求めるもの",["優しさ","顔・見た目","経済力","笑いのツボ","一途さ"]],
@@ -245,15 +281,22 @@ const TALK=["一番意見が割れた項目について、理由を聞いてみ�
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const show=id=>{for(const s of ["sHome","sLobby","sRank","sReveal","sFinal"])$(s).classList.toggle("hide",s!==id)};
+const show=id=>{for(const s of ["sHome","sLobby","sRank","sReveal","sFinal"])$(s).classList.toggle("hide",s!==id);$("howBtn").classList.toggle("hide",id!=="sHome"&&id!=="sLobby")};
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+
+/* モーダルとタブ */
+const openM=id=>$(id).classList.remove("hide");
+document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m||e.target.closest("[data-close]"))m.classList.add("hide")}));
+$("howBtn").onclick=()=>openM("mHow");
+document.querySelectorAll(".tabs").forEach(t=>t.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  t.querySelectorAll("button").forEach(x=>{const on=x===b;x.setAttribute("aria-selected",on);$(x.dataset.t).classList.toggle("hide",!on)})}));
+const resetTabs=sec=>{const bs=$(sec).querySelectorAll(".tabs button");bs.forEach((x,i)=>{x.setAttribute("aria-selected",i===0);$(x.dataset.t).classList.toggle("hide",i!==0)})};
 
 let pid=ls.get("srk_pid");if(!pid){pid=Math.random().toString(36).slice(2,12);ls.set("srk_pid",pid)}
 let myName=ls.get("srk_name")||"",code=null,joinedAt=0,room=null,roomRef=null,order=[],orderKey="",lastScreen="";
 $("hName").value=myName;
 const qp=new URLSearchParams(location.search).get("room");if(qp)$("hCode").value=qp.toUpperCase();
 
-if(firebaseConfig.apiKey.startsWith("YOUR")){$("hErr").textContent="Firebaseの設定がまだです（index.html内のfirebaseConfigを書き換えてください）";$("hCreate").disabled=$("hJoin").disabled=true}
 firebase.initializeApp(firebaseConfig);
 const db=firebase.database();
 const R=c=>db.ref("syncrank/rooms/"+c);
@@ -305,16 +348,17 @@ const sync=(a,b)=>{let d=0;a.forEach((it,i)=>d+=Math.abs(i-b.indexOf(it)));retur
 function render(){
   if(!code)return;
   if(!room||!room.state){roomRef.off();code=null;ls.del("srk_room");show("sHome");$("hErr").textContent="部屋が閉じられました";$("tag").classList.add("hide");return}
-  if(!room.players||!room.players[pid])return; /* 接続処理で自分が追加されるのを待つ */
+  if(!room.players||!room.players[pid])return;
   const st=room.state,host=isHost();
   const qs=room.qs||[];
   $("tag").classList.toggle("hide",st==="lobby");
   if(st!=="lobby")$("tag").textContent=st==="final"?"最終結果":`ラウンド ${room.r+1} / ${qs.length}`;
+  const key=st+room.r,changed=lastScreen!==key;lastScreen=key;
+  if(changed){if(st==="reveal")resetTabs("sReveal");if(st==="final")resetTabs("sFinal")}
   if(st==="lobby")renderLobby(host);
   else if(st==="rank")renderRank(host,qs);
   else if(st==="reveal")renderReveal(host,qs);
   else if(st==="final")renderFinal(host,qs);
-  if(lastScreen!==st+room.r){lastScreen=st+room.r;window.scrollTo(0,0)}
 }
 
 function renderLobby(host){
@@ -322,20 +366,22 @@ function renderLobby(host){
   const ps=players(),hid=hostId(),set=room.set||{rounds:5,genres:GEN},gs=new Set(set.genres||[]),cust=room.custom?Object.values(room.custom):[];
   $("lCode").textContent=code;
   $("lCount").textContent=`${ps.length} / ${MAXP}`;
-  $("lPlayers").innerHTML=ps.map(p=>`<div class="pl"><b>${esc(p.n)}</b>${p.id===hid?"<small>ホスト</small>":""}${p.id===pid?"<small>あなた</small>":""}</div>`).join("");
-  $("lRounds").innerHTML=[3,5,7,10].map(r=>`<button class="chip" type="button" data-r="${r}" aria-pressed="${r===set.rounds}" ${host?"":"disabled"}>${r}ラウンド</button>`).join("");
+  $("lPlayers").innerHTML=ps.map(p=>`<span class="pl"><b>${esc(p.n)}</b>${p.id===hid?"<small>ホスト</small>":""}${p.id===pid?"<small>あなた</small>":""}</span>`).join("");
+  $("lRounds").innerHTML=[3,5,7,10].map(r=>`<button class="chip" type="button" data-r="${r}" aria-pressed="${r===set.rounds}" ${host?"":"disabled"}>${r}回</button>`).join("");
   $("lGenres").innerHTML=GEN.map(g=>`<button class="chip" type="button" data-g="${g}" aria-pressed="${gs.has(g)}" ${host?"":"disabled"}>${g}</button>`).join("");
-  $("cAdd").closest("details").classList.toggle("hide",!host);
-  $("lInfo").textContent=(cust.length?`自作お題：${cust.map(c=>c[1]).join("、")}　`:"")+(host?"":"ホストがゲームを始めるのを待っています");
+  $("cOpen").classList.toggle("hide",!host);
+  $("cList").textContent=cust.length?`自作：${cust.map(c=>c[1]).join("、")}`:"";
+  $("lInfo").textContent=host?"":"ホストがゲームを始めるのを待っています";
   $("lStart").classList.toggle("hide",!host);
   $("lStart").disabled=ps.length<2;
-  $("lStart").textContent=ps.length<2?"2人以上で始められます":"ゲームをはじめる";
+  $("lStart").textContent=ps.length<2?"2人以上で開始できます":"ゲームをはじめる";
 }
 $("lRounds").onclick=e=>{const r=e.target.dataset.r;if(r&&isHost())roomRef.child("set/rounds").set(+r)};
 $("lGenres").onclick=e=>{const g=e.target.dataset.g;if(!g||!isHost())return;const gs=new Set((room.set&&room.set.genres)||[]);gs.has(g)?gs.delete(g):gs.add(g);roomRef.child("set/genres").set([...gs])};
+$("cOpen").onclick=()=>{$("cErr").textContent="";openM("mCust")};
 $("cAdd").onclick=()=>{const t=$("cT").value.trim(),its=[...document.querySelectorAll(".ci")].map(i=>i.value.trim());
-  if(!t||its.some(v=>!v)||new Set(its).size<5){$("lInfo").textContent="お題と、重複しない5つの項目を入れてね";return}
-  roomRef.child("custom").push(["自作",t,its]);$("cT").value="";document.querySelectorAll(".ci").forEach(i=>i.value="")};
+  if(!t||its.some(v=>!v)||new Set(its).size<5){$("cErr").textContent="お題と、重複しない5つの項目を入れてね";return}
+  roomRef.child("custom").push(["自作",t,its]);$("cT").value="";document.querySelectorAll(".ci").forEach(i=>i.value="");$("mCust").classList.add("hide")};
 $("lCopy").onclick=async()=>{const url=location.origin+location.pathname+"?room="+code;
   try{await navigator.clipboard.writeText(url);$("lCopyMsg").textContent="コピーしました！LINEなどで送ってね"}catch(e){$("lCopyMsg").textContent=url}};
 $("lStart").onclick=()=>{
@@ -421,8 +467,8 @@ function renderFinal(host,qs){
   if(ids.length>2){
     const ind=ids.map(id=>{const m=P.filter(p=>p.a===id||p.b===id);return m.length?m.reduce((s,p)=>s+p.v,0)/m.length:0});
     const hi=ind.indexOf(Math.max(...ind)),lo=ind.indexOf(Math.min(...ind));
-    aw.push(["みんなの代弁者（全員と近い）",`${names[ids[hi]]}　${Math.round(ind[hi])}%`]);
-    aw.push(["孤高の価値観（独自路線）",`${names[ids[lo]]}　${Math.round(ind[lo])}%`]);
+    aw.push(["みんなの代弁者",`${names[ids[hi]]}　${Math.round(ind[hi])}%`]);
+    aw.push(["孤高の価値観",`${names[ids[lo]]}　${Math.round(ind[lo])}%`]);
     const w=P[P.length-1];aw.push(["正反対ペア",`${names[w.a]} × ${names[w.b]}　${w.v}%`]);
   }
   if(rounds.length){
@@ -440,8 +486,10 @@ $("fLeave").onclick=leave;
 $("hCreate").onclick=createRoom;
 $("hJoin").onclick=()=>joinRoom($("hCode").value);
 $("hCode").addEventListener("keydown",e=>{if(e.key==="Enter")joinRoom($("hCode").value)});
+/* 入力欄フォーカス後にiOSがずらした画面を戻す */
+document.addEventListener("focusout",()=>setTimeout(()=>window.scrollTo(0,0),50));
 const saved=ls.get("srk_room");
-if(myName&&(saved||qp)&&!firebaseConfig.apiKey.startsWith("YOUR")){
+if(myName&&(saved||qp)){
   const c=(qp||saved).toUpperCase();
   R(c).get().then(s=>{const v=s.val();if(v&&v.state&&((v.players&&v.players[pid])||saved===c))enter(c)}).catch(()=>{});
 }
